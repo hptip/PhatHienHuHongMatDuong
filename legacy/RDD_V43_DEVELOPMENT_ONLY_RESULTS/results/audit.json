@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "fit": 3947,
+    "calibration": 988,
+    "selection": 1978
+  },
+  "excluded_cross_role": 0,
+  "files": [
+    {
+      "model": "A0",
+      "member": "predictions/A0_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "6316b30a6fbc5d503de42cc8b2d407adf2d42120a4caa747ec2a8c652e43c107",
+      "source_verified": true
+    },
+    {
+      "model": "DB_yolo26s",
+      "member": "predictions/DB_yolo26s_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "6b2f98295b2b6a058aad0a7c37d49891a19e49e382a20f411472ad78ad1289dc",
+      "source_verified": true
+    },
+    {
+      "model": "DB_yolo26m",
+      "member": "predictions/DB_yolo26m_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "413e402a9b1c4151392d36b2dc7409b457aa4870a10132ef235c77e403c04056",
+      "source_verified": true
+    },
+    {
+      "model": "DB_yolov8s",
+      "member": "predictions/DB_yolov8s_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "4b946c1d2886c9dda7e8f233751f3509dd10fdb5957e58477fa20393d85f0f33",
+      "source_verified": true
+    },
+    {
+      "model": "M0",
+      "member": "predictions/M0_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "025e3eac8710e51f362a5c2a39e0e055d6148e9e7e4cb896d023d6e05af77449",
+      "source_verified": true
+    },
+    {
+      "model": "M1",
+      "member": "predictions/M1_SVRDD.jsonl",
+      "dev_rows": 6913,
+      "skipped_rows_not_decoded": 990,
+      "sha256": "6fe4e1c4e674fef84531048b62ac06760727cbef26007cc24ff228e06196db45",
+      "source_verified": true
+    }
+  ],
+  "note": "Mixed SVRDD stream read for integrity and positional filtering; Xicheng prediction rows not decoded, retained or evaluated. RDD test and WaterFilled members not opened."
+}

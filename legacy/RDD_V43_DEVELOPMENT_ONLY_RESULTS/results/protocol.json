@@ -1,0 +1,47 @@
+{
+  "version": "4.3-dev-only",
+  "models": [
+    "A0",
+    "DB_yolo26s",
+    "DB_yolo26m",
+    "DB_yolov8s",
+    "M0",
+    "M1"
+  ],
+  "regions": {
+    "fit": [
+      "Chaoyang",
+      "Fengtai"
+    ],
+    "selection": [
+      "Haidian"
+    ],
+    "calibration": [
+      "Dongcheng"
+    ]
+  },
+  "primary_recall": 0.2,
+  "secondary_recall": 0.1,
+  "diagnostic_recall": 0.25,
+  "d00_recall": 0.2,
+  "min_gain": 0.2,
+  "max_class_recall_loss": 0.02,
+  "max_map50_loss": 0.02,
+  "max_map5095_loss": 0.01,
+  "seed": 42,
+  "strengths": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "sources": [
+    "standard",
+    "confuser",
+    "error",
+    "hybrid"
+  ],
+  "selection": "Max FP reduction at R20 with nonnegative R10 gain, class recall and mAP guards. Fit-only anchoring. Calibration measures selected and raw only. Gate requires >=20% gain both partitions and nonnegative R25 gain if reachable on both. Visual comparison within A0 only; equal-feature baseline comparison separately. No test evaluation. RDD gate remains unresolved.",
+  "feature_policy": "16D metadata for all; A0-only visual ablation adds 68 cached handcrafted descriptors. GT only for weak training labels and metrics.",
+  "label_policy": "standard: matched TP vs conservative background/annotated confuser negatives; confuser: matched TP vs overlapping annotated confuser (IoA>=.5 and damage IoU<.1); error adds localization, wrong-class and duplicate errors. Near-operating-point weights from fit only.",
+  "split_policy": "Development regions only, remove groups crossing roles (pHash Hamming<=4 or equal IDs). Xicheng prediction lines skipped without decoding. Historical partitions, not blind test."
+}

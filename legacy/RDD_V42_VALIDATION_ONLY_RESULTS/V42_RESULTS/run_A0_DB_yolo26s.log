@@ -1,0 +1,71 @@
+A0 splits [3410, 1161, 1186]
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+A0 raw: R55 gain 0.0 guard=True
+A0 shared_0.25: R55 gain 0.08108108108108103 guard=True
+A0 shared_0.5: R55 gain 0.058212058212058215 guard=True
+A0 shared_1.0: R55 gain 0.0935550935550935 guard=True
+A0 specific_0.25: R55 gain 0.06652806652806653 guard=True
+A0 specific_0.5: R55 gain 0.08523908523908519 guard=False
+A0 specific_1.0: R55 gain 0.062370062370062374 guard=False
+A0 hybrid_0.25: R55 gain 0.06652806652806653 guard=True
+A0 hybrid_0.5: R55 gain 0.09563409563409564 guard=True
+A0 hybrid_1.0: R55 gain 0.08316008316008316 guard=True
+A0 quality_0.25: R55 gain 0.04158004158004158 guard=True
+A0 quality_0.5: R55 gain 0.06860706860706856 guard=True
+A0 quality_1.0: R55 gain 0.06860706860706856 guard=True
+A0 pairrank_0.25: R55 gain 0.037422037422037424 guard=True
+A0 pairrank_0.5: R55 gain 0.05197505197505192 guard=True
+A0 pairrank_1.0: R55 gain 0.09147609147609148 guard=True
+A0 hybrid_quality_0.25: R55 gain 0.058212058212058215 guard=True
+A0 hybrid_quality_0.5: R55 gain 0.079002079002079 guard=True
+A0 hybrid_quality_1.0: R55 gain 0.08939708939708935 guard=True
+A0 d00_specific_0.5: R55 gain 0.062370062370062374 guard=True
+A0 d00_specific_1.0: R55 gain 0.07484407484407485 guard=True
+A0 d00_hybrid_0.5: R55 gain 0.05405405405405406 guard=True
+A0 d00_hybrid_1.0: R55 gain 0.06860706860706856 guard=True
+A0 d00_quality_0.5: R55 gain 0.03950103950103945 guard=True
+A0 d00_quality_1.0: R55 gain 0.047817047817047764 guard=True
+A0 d00_pairrank_0.5: R55 gain 0.033264033264033266 guard=True
+A0 d00_pairrank_1.0: R55 gain 0.05405405405405406 guard=True
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+A0 SELECT hybrid_0.5 0.09563409563409564 CAL 0.10831234256926947 GATE False
+DB_yolo26s splits [3410, 1161, 1186]
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+DB_yolo26s raw: R55 gain 0.0 guard=True
+DB_yolo26s shared_0.25: R55 gain 0.13610586011342152 guard=True
+DB_yolo26s shared_0.5: R55 gain 0.1606805293005671 guard=True
+DB_yolo26s shared_1.0: R55 gain 0.1493383742911153 guard=True
+DB_yolo26s specific_0.25: R55 gain 0.12287334593572774 guard=True
+DB_yolo26s specific_0.5: R55 gain 0.1493383742911153 guard=True
+DB_yolo26s specific_1.0: R55 gain 0.1701323251417769 guard=True
+DB_yolo26s hybrid_0.25: R55 gain 0.13988657844990549 guard=True
+DB_yolo26s hybrid_0.5: R55 gain 0.1493383742911153 guard=True
+DB_yolo26s hybrid_1.0: R55 gain 0.16257088846880907 guard=True
+DB_yolo26s quality_0.25: R55 gain 0.052930056710775 guard=True
+DB_yolo26s quality_0.5: R55 gain 0.09262759924385633 guard=True
+DB_yolo26s quality_1.0: R55 gain 0.1266540642722117 guard=True
+DB_yolo26s pairrank_0.25: R55 gain 0.13421550094517953 guard=True
+DB_yolo26s pairrank_0.5: R55 gain 0.16446124763705106 guard=True
+DB_yolo26s pairrank_1.0: R55 gain 0.1493383742911153 guard=True
+DB_yolo26s hybrid_quality_0.25: R55 gain 0.10775047258979209 guard=True
+DB_yolo26s hybrid_quality_0.5: R55 gain 0.14177693761814747 guard=True
+DB_yolo26s hybrid_quality_1.0: R55 gain 0.1474480151228733 guard=True
+DB_yolo26s d00_specific_0.5: R55 gain 0.08128544423440454 guard=True
+DB_yolo26s d00_specific_1.0: R55 gain 0.08317580340264652 guard=True
+DB_yolo26s d00_hybrid_0.5: R55 gain 0.06994328922495274 guard=True
+DB_yolo26s d00_hybrid_1.0: R55 gain 0.06805293005671076 guard=True
+DB_yolo26s d00_quality_0.5: R55 gain 0.04347826086956519 guard=True
+DB_yolo26s d00_quality_1.0: R55 gain 0.06994328922495274 guard=True
+DB_yolo26s d00_pairrank_0.5: R55 gain 0.10396975425330812 guard=True
+DB_yolo26s d00_pairrank_1.0: R55 gain 0.09451795841209831 guard=True
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMRanker was fitted with feature names
+  warnings.warn(
+DB_yolo26s SELECT specific_1.0 0.1701323251417769 CAL 0.19599109131403114 GATE False
+DB_yolo26m splits [3410, 1161, 1186]

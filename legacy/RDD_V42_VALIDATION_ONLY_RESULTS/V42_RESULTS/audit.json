@@ -1,0 +1,49 @@
+{
+  "mode": "DEVELOPMENT_ONLY",
+  "allowed_prediction_members": [
+    {
+      "read": "predictions/A0_valid.jsonl",
+      "sha256": "2cf65bc8cf17217aebd588f5ed884120de8a05af55c62bcef4c2a871159eaab6"
+    },
+    {
+      "read": "predictions/DB_yolo26s_valid.jsonl",
+      "sha256": "892d0d93baa1be6e013fd481e6ced78396eb29982486843473c07421d2fa259e"
+    },
+    {
+      "read": "predictions/DB_yolo26m_valid.jsonl",
+      "sha256": "270d7f90cbec9b65108c0d81208a4b2c2b85625c1dfe681c647c645443a5718a"
+    },
+    {
+      "read": "predictions/DB_yolov8s_valid.jsonl",
+      "sha256": "c759c9316337b6748314d5fc6486849fc831cba1fd0ae8b969764bb97b528d9c"
+    },
+    {
+      "read": "predictions/M0_valid.jsonl",
+      "sha256": "a2696f5c58189925f516047e38a79585934c2c585f8a8ac193ac3ee75e06d079"
+    },
+    {
+      "read": "predictions/M1_valid.jsonl",
+      "sha256": "567cc70b3d8840e7bc04b5d79ab9b635c99d5e61090a8e625f23ab76e01ecfe5"
+    }
+  ],
+  "protocol_sha256": "c357927b6414d9f7f99f90a96cce7fa047b80db51c1d8af10fda4543db152d4e",
+  "split_counts": {
+    "fit": 3410,
+    "selection": 1161,
+    "calibration": 1186
+  },
+  "same_ids_all_models": true,
+  "split_id_overlap": 0,
+  "candidates_per_model": 27,
+  "manifest_note": "Original mixed RDD manifest was read to filter validation records; no Test prediction member or external dataset prediction/manifest opened. No OS-level sandbox; input directory is validation-only.",
+  "historical_validation": true,
+  "source_hashes": {
+    "collect.py": "eea2a023b7d81296a6cb31f66e8baf3ecd86d03099b0cd9a8d1aa70532c5babc",
+    "develop.py": "033ee23b5db153d909879cb159774f53342add8111857262ffd63a4acd2aa38d",
+    "integrity.py": "72ba65d04285d5227dfa877a1f14235f9847d3ba33f696ce118eb12e7412cb9f",
+    "prepare_dev.py": "ae3bf520df018192d55ea97c1d353daf9e8950daf382108a70bddfdd6466dc30",
+    "packed.py": "333f6b7cef0ac677acd773c51ffb921f0808cccb3afa9fedb55f47f0933c2c71",
+    "core.py": "8d3ce170ee661f570a48f6127b54bb17f8d101cd15c182efcaeab36ba51dc9ab",
+    "selftest.py": "facf3bffa5c48e19382d4dbbd96a95e6418e8d1a965c7ae03478fa056b44ff9d"
+  }
+}
