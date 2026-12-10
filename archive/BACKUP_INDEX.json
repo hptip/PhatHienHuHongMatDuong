@@ -1,0 +1,38 @@
+{
+  "RDD26S_V2_FINAL_RESULTS(1).zip": {
+    "size_bytes": 26223121,
+    "sha256": "3312b6976b70c9f89290786f70655e89f119c16f379b740b81a6770da5595acd"
+  },
+  "RDD_CA_FPR_FINAL_PHASE3_PHASE4.zip": {
+    "size_bytes": 21194333,
+    "sha256": "8d75a0bf7eedec6a5c73e936706935e0a60c68ecc35d884ac865c99ba71abf3f"
+  },
+  "RDD_LE_FPR_APP_AB.zip": {
+    "size_bytes": 21560130,
+    "sha256": "5b908dec9382a0a361d089c70c856129bee65f0b9b8bbdc3c87fb0aa1ab2c79a"
+  },
+  "RDD_EXTENDED_READY_OFFLINE.zip": {
+    "size_bytes": 24390417,
+    "sha256": "151a00400a404dcd224eddfad30573293e8d0a2595df0c45f047e8010e77b76a"
+  },
+  "RDD_Bao_cao_trong_tam_10_phut.docx": {
+    "size_bytes": 44137,
+    "sha256": "a578399dc3d3edfd1343c0f0a791c80745db9d246c9ff4b3b54551388a0443a8"
+  },
+  "RDD_LEGACY_SOURCE_SNAPSHOT.zip": {
+    "size_bytes": 358526,
+    "sha256": "68682adb369dd193581f38202c2814ee98887f660261dfb6c81ade69474bbfde"
+  },
+  "RDD_V4_CACHE.zip": {
+    "size_bytes": 271328838,
+    "sha256": "9682b23d0c9e984f312b52aec175833fd62a9de0d7f4d214c26594006d91cae5",
+    "included": false,
+    "note": "separate verified download"
+  },
+  "RDD_HISTORICAL_EXPERIMENTS.zip": {
+    "size_bytes": 64536094,
+    "sha256": "4d8511b8def5ed4c5e7b9e9bf2308e055c16be2978ab95fd2340af5cb02d6aa5",
+    "included": false,
+    "note": "separate optional backup"
+  }
+}

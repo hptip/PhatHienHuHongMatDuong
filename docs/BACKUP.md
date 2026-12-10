@@ -1,0 +1,8 @@
+# Bản sao ngoài GitHub
+Repo công khai chỉ lưu code và các thống kê/tài liệu, không chứa weights/cache/dataset/manifest từng ảnh đầy đủ. Các file sau được khôi phục từ tệp gốc và kiểm tra CRC tại thời điểm bàn giao:
+- RDD_HANDOVER_BACKUP.zip (~89,4 MiB): V2 kết quả & A0; CA-FPR final (A0 + model.joblib + config + prior), app A/B đầy đủ, extended cũ, báo cáo Word và mã nguồn snapshot.
+- RDD_V4_CACHE.zip (271.328.838 byte, ~258,8 MiB), lưu riêng: 24 cache prediction members và index. Dùng để tái lập LE-FPR offline, không bắt buộc cho hướng PaveTrack.
+- RDD_HISTORICAL_EXPERIMENTS.zip (~61,5 MiB), lưu riêng nếu muốn giữ toàn bộ các gói V3/V3.1/V4–V4.6 cũ.
+Danh mục kích thước, SHA256 từng gói trong archive/BACKUP_INDEX.json. Các ZIP không phải GitHub release; tải từ cuộc trò chuyện bàn giao và giữ bản sao cá nhân trước khi mất quyền truy cập. Không tải lại dữ liệu cũ nếu còn trên vault. Không load PT/joblib không tin cậy. Không tái phân phối ảnh/weights của bên thứ ba nếu chưa kiểm tra license.
+Mã V1/V2 chạy server không nằm trong ZIP kết quả V2; chỉ có args, logs, model và manifest gốc. Giữ thư mục research2026/auto_yolo26s_v1,v2 trên vault. Tệp binary của mọi gói trước đã có trong backup core/optional; dataset ảnh gốc, PaveTrack tải dở, các checkpoint đối chứng không nằm trong backup local này. Xác minh lại các checkpoint theo archive/weights.json.
+Để đọc nhanh source: legacy/RDD_CA_FPR_FINAL_PHASE3_PHASE4/CA_FPR_FINAL/; legacy/RDD_LE_FPR_APP_AB/RDD_LE_FPR_APP/; legacy/RDD_EXTENDED_READY_OFFLINE/RDD_EXTENDED_READY/. Các cây source trên GitHub cần ghép đúng binary/manifest từ ZIP gốc để chạy; ưu tiên giải nén ZIP đầy đủ, không dùng code snapshot một mình cho tái lập.

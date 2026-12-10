@@ -1,0 +1,53 @@
+{
+  "_note": "EXAMPLE ONLY. Replace source class names/order and all paths after inspecting actual PaveTrack China data. Do not assume original class IDs.",
+  "names": [
+    "crack",
+    "alligator crack",
+    "pothole",
+    "patched crack",
+    "patched alligator crack",
+    "patched pothole",
+    "puddle",
+    "manhole",
+    "speed bump",
+    "street waste"
+  ],
+  "pavetrack_names": [
+    "crack",
+    "alligator crack",
+    "pothole",
+    "patched crack",
+    "patched alligator crack",
+    "patched pothole",
+    "puddle",
+    "manhole",
+    "speed bump",
+    "street waste"
+  ],
+  "pavetrack_map": {
+    "crack": 0,
+    "alligator crack": 1,
+    "pothole": 2,
+    "patched crack": 3,
+    "patched alligator crack": 4,
+    "patched pothole": 5,
+    "puddle": 6,
+    "manhole": 7,
+    "speed bump": 8,
+    "street waste": 9
+  },
+  "pavetrack_splits": {
+    "train": {
+      "images": "/REPLACE_WITH_ACTUAL_CHINA_PATH/images/train",
+      "labels": "/REPLACE_WITH_ACTUAL_CHINA_PATH/labels/train"
+    },
+    "val": {
+      "images": "/REPLACE_WITH_ACTUAL_CHINA_PATH/images/val",
+      "labels": "/REPLACE_WITH_ACTUAL_CHINA_PATH/labels/val"
+    },
+    "test": {
+      "images": "/REPLACE_WITH_ACTUAL_CHINA_PATH/images/test",
+      "labels": "/REPLACE_WITH_ACTUAL_CHINA_PATH/labels/test"
+    }
+  }
+}

@@ -72,17 +72,30 @@ python scripts/audit_rdd_xml.py "$HOME/vault/RoadDamageDetection"
 ```
 Chỉ đọc XML, ghi thống kê theo lớp/đường dẫn. Phân biệt WaterFilled/SVRDD với RDD thật; ưu tiên truyền đúng thư mục RDD raw nếu biết. Nếu không tìm XML RDD, dùng bản DetectionBench 4 lớp hoặc tải XML nguồn RDD chính thức nếu có thể chỉ tải nhãn, không gán nhãn lại. Đối chiếu bằng tên ảnh + SHA/size, không ghép theo basename nếu trùng. Giữ split locked từ V2. Mapping D00+D10→Crack, D20→Alligator crack, D40→Pothole; không gán D01/D11 là khe nối bình thường hay Block crack là nền. Xem NEXT.
 
-## 4. Chuẩn bị dataset mới (chưa có adapter chính thức)
-Sau kiểm kê ZIP, viết adapter theo layout thật. Output đề xuất:
+## 4. Chuẩn bị dataset mới (helper đã thử mô phỏng, chưa chạy dataset thật)
+Sau kiểm kê ZIP, điền cấu hình theo layout và class ID thật. Không dùng nguyên template khi chưa xác minh. Output đề xuất:
 ```text
 ~/vault/RoadDamageDetection/mcat/
   dataset/{images,labels}/{train,val,test}/
   dataset/data.yaml
-  meta/{manifest.jsonl,source_mapping.json,split_hashes.json,confusers_test.jsonl}
+  dataset/meta/{manifest.jsonl,source_mapping.json,dropped.jsonl,summary.json}
   runs/
   exports/
 ```
 Giữ đường dẫn ảnh có tên duy nhất theo source, dùng symlink/hardlink nếu filesystem hỗ trợ, chỉ tạo nhãn mới, không sửa ảnh/label gốc. Không gộp test vào train. Dùng SHA256 + pHash, kiểm tra nhóm tuyến/quay, nguồn dữ liệu, tính tương thích nhãn. Lưu nhãn phụ để chấm confuser FP. Quyết định 3/9/10 lớp sau audit. Không tự biến ảnh thiếu nhãn thành âm sạch. Thiếu nhãn hỗ trợ RDD là hạn chế của train 10 lớp trực tiếp.
+
+Helper mới (Pillow + numpy, không cần GPU):
+```bash
+cd ~/vault/PhatHienHuHongMatDuong
+cp configs/pavetrack_mapping.example.json pavetrack_mapping.local.json
+# Sửa JSON: names, pavetrack_names theo ID nguồn thật, mapping và 6 đường dẫn China Train/Val/Test.
+ROOT="$HOME/vault/RoadDamageDetection"
+python scripts/prepare_multisource.py --v2 "$HOME/vault/RDD26S_V2_FINAL_RESULTS.zip" \
+  --rdd-root "$ROOT" --config pavetrack_mapping.local.json --out "$ROOT/mcat/dataset" \
+  --accept-partial-labels
+```
+Chỉ dùng `--accept-partial-labels` nếu đã hiểu nhãn RDD locked thiếu lớp phụ; nếu chọn 3 lớp thì không cần cờ này và ánh xạ các lớp phụ thành null (giữ nguyên metadata gốc). Helper đọc manifest khóa V2 và nhãn YOLO PaveTrack, tạo nhãn mới; tự kiểm SHA, pHash bán kính 4 và ưu tiên test > val > train khi phát hiện nhóm ảnh trùng; giữ split của ảnh được chọn. Kiểm tra summary.json, dropped.jsonl và phân bố lớp trước train. Không sửa ảnh gốc. **Helper chưa đọc bổ sung XML RDD raw**: nếu tìm được XML gốc, cần bổ sung adapter và xác minh mapping trước khi sử dụng. Không coi pHash là bảo đảm nhóm quay độc lập. Không train nếu mapping sai, thiếu lớp mục tiêu hay dữ liệu thiếu nhãn nghiêm trọng.
+Xem docs/PREPARE_SELFTEST.md. Chạy CPU/I/O miễn phí nếu có dữ liệu, vì đọc/hash toàn bộ ảnh có thể tốn thời gian thuê.
 
 ## 5. Train chính sau khi có YAML và đã audit
 ```bash

@@ -23,3 +23,6 @@ work/
 exports/
 *.partial
 *.tmp
+
+pavetrack_mapping.local.json
+*.local.json
