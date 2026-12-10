@@ -1,0 +1,386 @@
+{
+  "stages": {
+    "preflight": {
+      "state": "PASS",
+      "started": "2026-12-08 17:11:32",
+      "seconds": 32.37427028035745,
+      "error": null
+    },
+    "report_deps": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:05",
+      "seconds": 2.6201600283384323,
+      "error": null
+    },
+    "ext:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:07",
+      "seconds": 2.169532486703247,
+      "error": null
+    },
+    "ext:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:09",
+      "seconds": 0.11642934009432793,
+      "error": null
+    },
+    "ext:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:09",
+      "seconds": 3.572066211141646,
+      "error": null
+    },
+    "ext:Indonesia": {
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:13",
+      "seconds": 0.16664983797818422,
+      "error": "exit 1; see launcher.log"
+    },
+    "ext:IRRDD": {
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:13",
+      "seconds": 26.01109970267862,
+      "error": "exit 1; see launcher.log"
+    },
+    "ext:PaveTrackTest": {
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:39",
+      "seconds": 0.11700641317293048,
+      "error": "exit 1; see launcher.log"
+    },
+    "val:M1": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:39",
+      "seconds": 6.178141083102673,
+      "error": null
+    },
+    "crop": {
+      "state": "PASS",
+      "started": "2026-12-08 17:12:46",
+      "seconds": 39.282789228949696,
+      "error": null
+    },
+    "train:A0": {
+      "state": "PASS",
+      "started": "2026-12-08 17:13:25",
+      "seconds": 2604.943463233765,
+      "error": null
+    },
+    "val:A0": {
+      "state": "PASS",
+      "started": "2026-12-08 17:56:50",
+      "seconds": 66.58570497203618,
+      "error": null
+    },
+    "train:A1": {
+      "state": "PASS",
+      "started": "2026-12-08 17:57:56",
+      "seconds": 2617.7384774978273,
+      "error": null
+    },
+    "val:A1": {
+      "state": "PASS",
+      "started": "2026-12-08 18:41:34",
+      "seconds": 67.08396085025743,
+      "error": null
+    },
+    "train:A2": {
+      "state": "PASS",
+      "started": "2026-12-08 18:42:41",
+      "seconds": 2807.059014536906,
+      "error": null
+    },
+    "val:A2": {
+      "state": "PASS",
+      "started": "2026-12-08 19:29:28",
+      "seconds": 133.03413746180013,
+      "error": null
+    },
+    "train:A3": {
+      "state": "PASS",
+      "started": "2026-12-08 19:31:41",
+      "seconds": 2838.6690891552716,
+      "error": null
+    },
+    "val:A3": {
+      "state": "PASS",
+      "started": "2026-12-08 20:19:00",
+      "seconds": 66.67894195532426,
+      "error": null
+    },
+    "select_a": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:07",
+      "seconds": 0.21739028813317418,
+      "error": null
+    },
+    "cnr": {
+      "state": "SKIPPED",
+      "reason": "PaveTrack train/dev missing, incomplete A or insufficient paired budget"
+    },
+    "lock": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:07",
+      "seconds": 3.5718997828662395,
+      "error": null
+    },
+    "diagnostic": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:10",
+      "seconds": 6.226387365721166,
+      "error": null
+    },
+    "eval:M0:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:17",
+      "seconds": 6.1263876138255,
+      "error": null
+    },
+    "eval:M1:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:23",
+      "seconds": 6.076576035004109,
+      "error": null
+    },
+    "eval:A0:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:29",
+      "seconds": 6.130522977095097,
+      "error": null
+    },
+    "eval:DB_yolo26s:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:35",
+      "seconds": 6.226784289814532,
+      "error": null
+    },
+    "eval:DB_yolov8s:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:41",
+      "seconds": 6.229935587849468,
+      "error": null
+    },
+    "eval:DB_yolo26m:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:20:47",
+      "seconds": 6.827170209959149,
+      "error": null
+    },
+    "eval:DB_rfdetr-small:WaterFilled": {
+      "state": "FAILED",
+      "started": "2026-12-08 20:20:54",
+      "seconds": 10.832406351808459,
+      "error": "exit 1; see launcher.log"
+    },
+    "eval:DB_rfdetr-medium:WaterFilled": {
+      "state": "PASS",
+      "started": "2026-12-08 20:21:05",
+      "seconds": 11.585835060104728,
+      "error": null
+    },
+    "eval:M0:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:21:17",
+      "seconds": 5.22543727606535,
+      "error": null
+    },
+    "eval:M1:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:21:22",
+      "seconds": 5.12443678593263,
+      "error": null
+    },
+    "eval:A0:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:21:27",
+      "seconds": 65.97270207805559,
+      "error": null
+    },
+    "eval:DB_yolo26s:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:22:33",
+      "seconds": 6.57824755879119,
+      "error": null
+    },
+    "eval:DB_yolov8s:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:22:40",
+      "seconds": 7.984215913806111,
+      "error": null
+    },
+    "eval:DB_yolo26m:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:22:48",
+      "seconds": 8.029098881408572,
+      "error": null
+    },
+    "eval:DB_rfdetr-small:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:22:56",
+      "seconds": 17.94442228367552,
+      "error": null
+    },
+    "eval:DB_rfdetr-medium:SVRDD": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:14",
+      "seconds": 18.145016761962324,
+      "error": null
+    },
+    "eval:M0:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:32",
+      "seconds": 0.21699590934440494,
+      "error": null
+    },
+    "eval:M1:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:32",
+      "seconds": 0.21643274510279298,
+      "error": null
+    },
+    "eval:A0:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:32",
+      "seconds": 4.523469103965908,
+      "error": null
+    },
+    "eval:DB_yolo26s:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:37",
+      "seconds": 0.21657531801611185,
+      "error": null
+    },
+    "eval:DB_yolov8s:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:37",
+      "seconds": 0.2166136191226542,
+      "error": null
+    },
+    "eval:DB_yolo26m:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:37",
+      "seconds": 0.2667321558110416,
+      "error": null
+    },
+    "eval:DB_rfdetr-small:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:37",
+      "seconds": 0.31671355990692973,
+      "error": null
+    },
+    "eval:DB_rfdetr-medium:PaveSegJoint": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:38",
+      "seconds": 0.3169697360135615,
+      "error": null
+    },
+    "eval:M0:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:38",
+      "seconds": 7.528586022090167,
+      "error": null
+    },
+    "eval:M1:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:46",
+      "seconds": 6.9774345508776605,
+      "error": null
+    },
+    "eval:A0:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:23:53",
+      "seconds": 65.39107283810154,
+      "error": null
+    },
+    "eval:A1:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:24:58",
+      "seconds": 64.43246687622741,
+      "error": null
+    },
+    "eval:A2:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:26:02",
+      "seconds": 64.37077090190724,
+      "error": null
+    },
+    "eval:A3:RDD_test": {
+      "state": "PASS",
+      "started": "2026-12-08 20:27:07",
+      "seconds": 62.703003282193094,
+      "error": null
+    },
+    "speed:M0": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:10",
+      "seconds": 6.2776632639579475,
+      "error": null
+    },
+    "speed:M1": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:16",
+      "seconds": 4.827530359849334,
+      "error": null
+    },
+    "speed:A0": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:21",
+      "seconds": 4.878583856858313,
+      "error": null
+    },
+    "speed:DB_yolo26s": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:26",
+      "seconds": 4.824659516103566,
+      "error": null
+    },
+    "speed:DB_yolov8s": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:30",
+      "seconds": 4.874732258729637,
+      "error": null
+    },
+    "speed:DB_yolo26m": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:35",
+      "seconds": 5.02561827423051,
+      "error": null
+    },
+    "speed:DB_rfdetr-small": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:40",
+      "seconds": 9.08099106978625,
+      "error": null
+    },
+    "speed:DB_rfdetr-medium": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:49",
+      "seconds": 7.879110127221793,
+      "error": null
+    },
+    "infer": {
+      "state": "PASS",
+      "started": "2026-12-08 20:28:57",
+      "seconds": 117.81672293273732,
+      "error": null
+    },
+    "bootstrap": {
+      "state": "PASS",
+      "started": "2026-12-08 20:30:55",
+      "seconds": 4.125458877068013,
+      "error": null
+    },
+    "report": {
+      "state": "RUNNING",
+      "started": "2026-12-08 20:30:59"
+    }
+  },
+  "session": {
+    "budget_tokens": 100.0,
+    "tokens_per_hour": 12.0,
+    "started": "2026-12-08 17:11:32",
+    "elapsed_seconds": 11967.021777817048,
+    "estimated_tokens_this_session": 39.89007259272349,
+    "remaining_seconds": 18032.97822155431
+  }
+}

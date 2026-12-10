@@ -1,0 +1,57 @@
+{
+  "status": "PARTIAL_NOT_FINAL",
+  "selected": "A0",
+  "reason": "validation-only vs equal-step A0 and M1; no forced improvement",
+  "A_complete": true,
+  "CNR_complete": false,
+  "fresh_external_evaluated": [
+    "WaterFilled"
+  ],
+  "missing_domains": [
+    "IRRDD",
+    "Indonesia",
+    "PaveTrackTest"
+  ],
+  "missing_comparison_pairs": [
+    [
+      "WaterFilled",
+      "DB_rfdetr-small"
+    ]
+  ],
+  "unfinished_or_failed": [
+    {
+      "stage": "ext:Indonesia",
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:13",
+      "seconds": 0.16664983797818422,
+      "error": "exit 1; see launcher.log"
+    },
+    {
+      "stage": "ext:IRRDD",
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:13",
+      "seconds": 26.01109970267862,
+      "error": "exit 1; see launcher.log"
+    },
+    {
+      "stage": "ext:PaveTrackTest",
+      "state": "FAILED",
+      "started": "2026-12-08 17:12:39",
+      "seconds": 0.11700641317293048,
+      "error": "exit 1; see launcher.log"
+    },
+    {
+      "stage": "cnr",
+      "state": "SKIPPED",
+      "reason": "PaveTrack train/dev missing, incomplete A or insufficient paired budget"
+    },
+    {
+      "stage": "eval:DB_rfdetr-small:WaterFilled",
+      "state": "FAILED",
+      "started": "2026-12-08 20:20:54",
+      "seconds": 10.832406351808459,
+      "error": "exit 1; see launcher.log"
+    }
+  ],
+  "note": "V1 RDD_test/SVRDD/PaveSegJoint are historical/exploratory. Only previously unevaluated external datasets are candidate confirmation; provenance/pretraining unknown. One seed. No guarantee improvement. AP is score-ranked, P/R/F1 fixed .25 or tuned. CNR with additional source is separately identified. Puddle and wet-pothole evidence depends on annotations. Report not a peer-reviewed conclusion."
+}

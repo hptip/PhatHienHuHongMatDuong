@@ -1,0 +1,23 @@
+{
+  "model": "A0",
+  "names": [
+    "D00",
+    "D10",
+    "D20",
+    "D40"
+  ],
+  "imgsz": 640,
+  "thresholds": [
+    0.25,
+    0.25,
+    0.25,
+    0.3
+  ],
+  "iou": 0.7,
+  "max_det": 100,
+  "raw_score_floor": 0.001,
+  "sha256": "cef0eaf81e7ad304a4340bebfc1407adb5711d10454f3621342cb3e81b57783a",
+  "precision": "FP32",
+  "head": "native",
+  "selection": "validation only"
+}

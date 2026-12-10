@@ -1,0 +1,60 @@
+{
+  "sha256": "a3ac3fce74f9ecd6ee12c58ac9d030ede6184ea3107bd5fc806aa2f00a26513a",
+  "config": {
+    "seed": 42,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 0,
+    "score_floor": 0.001,
+    "deploy_default_conf": 0.25,
+    "epochs": 8,
+    "cnr_epochs": 6,
+    "crop_count": 1500,
+    "crop_min": 500,
+    "cnr_count": 1000,
+    "cnr_min": 300,
+    "lr": 3e-05,
+    "box_control": 7.5,
+    "dfl_control": 1.5,
+    "box_lba": 10.0,
+    "dfl_lba": 2.0,
+    "phash_radius": 4,
+    "min_free_gib": 15,
+    "min_ap_gain": 0.005,
+    "min_localization_reduction": 0.1,
+    "min_fp_reduction": 0.15,
+    "max_recall_loss": 0.01,
+    "max_ap_loss": 0.005,
+    "inference_subset": 1500,
+    "bootstrap_reps": 2000,
+    "benchmark_images": 100,
+    "comparators": [
+      "yolo26s",
+      "yolov8s",
+      "yolo26m",
+      "rfdetr-small",
+      "rfdetr-medium"
+    ],
+    "required_comparators": [
+      "yolo26s",
+      "yolov8s",
+      "rfdetr-small"
+    ],
+    "ir_classes": null,
+    "external": [
+      "SVRDD",
+      "IRRDD",
+      "WaterFilled",
+      "Indonesia",
+      "PaveSegJoint",
+      "PaveTrackTest"
+    ],
+    "required_external": [
+      "SVRDD"
+    ],
+    "source_reserve_minutes": 55,
+    "report_reserve_minutes": 5,
+    "expected_epoch_minutes": 5.6,
+    "download_minutes": 45
+  }
+}

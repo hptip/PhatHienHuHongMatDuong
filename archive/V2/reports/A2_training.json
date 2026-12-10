@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "init": "1b81f69f983df1067ab903c41b32a7c8de1ff7dc767b8cd8ed9cc9d7ef6dc0d8",
+    "yaml": "77e876b682f2389833d80cd549cbcf673769fe3d9daf3fd86509177433347c26",
+    "list": "5454866fdd362acd2b3268f1b71a5aa29363d4a6e149f79e1b4dd2a5ca4a3a15",
+    "epochs": 8,
+    "box": 7.5,
+    "dfl": 1.5,
+    "seed": 42,
+    "batch": 16,
+    "lr": 3e-05,
+    "crop_manifest": "42d4a11ddd75c34a01c9ffe94a84076a3fe0b7012de5159b4544e48e7c61b95f",
+    "cnr_manifest": null
+  },
+  "best_sha256": "04766e1de1a1ad795a6b3f35c2e230a56a3f33c2f0d9d9896c441292ddabe112",
+  "epochs": 8
+}

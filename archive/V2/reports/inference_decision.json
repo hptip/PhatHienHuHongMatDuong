@@ -1,0 +1,10 @@
+{
+  "deployment_imgsz": 640,
+  "reason": "Primary same-resolution comparability and real-time application; 800/960/tile exploratory validation-only, no automatic promotion without deployment speed gate",
+  "thresholds": [
+    0.25,
+    0.25,
+    0.25,
+    0.3
+  ]
+}
