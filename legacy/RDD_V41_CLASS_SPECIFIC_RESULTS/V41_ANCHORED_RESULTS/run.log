@@ -1,0 +1,76 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+PACK SVRDD A0 84
+CLASS SVRDD A0 0 gain 0.45192307692307687 chosen {'key': '0_confuser_84_0', 'dim': 84, 'alpha': 1.0}
+CLASS SVRDD A0 1 gain 0.22666666666666668 chosen {'key': '1_mixed_84_0', 'dim': 84, 'alpha': 0.5}
+CLASS SVRDD A0 2 gain 0.18584070796460173 chosen {'key': '2_mixed_84_0', 'dim': 84, 'alpha': 1.0}
+DONE SVRDD A0 all_anchored
+PACK SVRDD DB_yolo26s 16
+CLASS SVRDD DB_yolo26s 0 gain 0.2182741116751269 chosen {'key': '0_mixed_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD DB_yolo26s 1 gain 0.235 chosen {'key': '1_mixed_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD DB_yolo26s 2 gain 0.09345794392523366 chosen {'key': '2_mixed_16_1', 'dim': 16, 'alpha': 1.0}
+DONE SVRDD DB_yolo26s all_anchored
+PACK SVRDD DB_yolov8s 16
+CLASS SVRDD DB_yolov8s 0 gain 0.2764976958525346 chosen {'key': '0_confuser_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD DB_yolov8s 1 gain 0.17610062893081757 chosen {'key': '1_mixed_16_0', 'dim': 16, 'alpha': 0.5}
+CLASS SVRDD DB_yolov8s 2 gain 0.11818181818181817 chosen {'key': '2_mixed_16_0', 'dim': 16, 'alpha': 0.5}
+DONE SVRDD DB_yolov8s all_anchored
+PACK SVRDD DB_yolo26m 16
+CLASS SVRDD DB_yolo26m 0 gain 0.24083769633507857 chosen {'key': '0_confuser_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD DB_yolo26m 1 gain 0.18128654970760238 chosen {'key': '1_mixed_16_0', 'dim': 16, 'alpha': 0.5}
+CLASS SVRDD DB_yolo26m 2 gain 0.17567567567567566 chosen {'key': '2_mixed_16_1', 'dim': 16, 'alpha': 1.0}
+DONE SVRDD DB_yolo26m all_anchored
+PACK SVRDD M0 16
+CLASS SVRDD M0 0 gain 0.2009569377990431 chosen {'key': '0_confuser_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD M0 1 gain 0.17391304347826086 chosen {'key': '1_mixed_16_1', 'dim': 16, 'alpha': 0.25}
+CLASS SVRDD M0 2 gain 0.14150943396226412 chosen {'key': '2_mixed_16_1', 'dim': 16, 'alpha': 1.0}
+DONE SVRDD M0 all_anchored
+PACK SVRDD M1 16
+CLASS SVRDD M1 0 gain 0.25 chosen {'key': '0_confuser_16_1', 'dim': 16, 'alpha': 0.5}
+CLASS SVRDD M1 1 gain 0.15822784810126578 chosen {'key': '1_mixed_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS SVRDD M1 2 gain 0.14782608695652177 chosen {'key': '2_mixed_16_0', 'dim': 16, 'alpha': 1.0}
+DONE SVRDD M1 all_anchored
+PACK RDD A0 16
+CLASS RDD A0 0 gain 0.16568047337278102 chosen {'key': '0_all_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS RDD A0 1 gain 0.13684210526315788 chosen {'key': '1_all_16_1', 'dim': 16, 'alpha': 0.5}
+CLASS RDD A0 2 gain 0 chosen None
+CLASS RDD A0 3 gain 0.11224489795918369 chosen {'key': '3_all_16_0', 'dim': 16, 'alpha': 1.0}
+DONE RDD A0 all_anchored
+PACK RDD DB_yolo26s 16
+CLASS RDD DB_yolo26s 0 gain 0.15476190476190477 chosen {'key': '0_all_16_0', 'dim': 16, 'alpha': 0.25}
+CLASS RDD DB_yolo26s 1 gain 0.08510638297872342 chosen {'key': '1_all_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolo26s 2 gain 0.19736842105263153 chosen {'key': '2_all_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolo26s 3 gain 0.22522522522522526 chosen {'key': '3_all_16_1', 'dim': 16, 'alpha': 0.5}
+DONE RDD DB_yolo26s all_anchored
+PACK RDD DB_yolov8s 16
+CLASS RDD DB_yolov8s 0 gain 0.1466666666666666 chosen {'key': '0_all_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolov8s 1 gain 0.13793103448275867 chosen {'key': '1_all_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolov8s 2 gain 0.23943661971830987 chosen {'key': '2_all_16_0', 'dim': 16, 'alpha': 0.5}
+CLASS RDD DB_yolov8s 3 gain 0.33333333333333337 chosen {'key': '3_all_16_1', 'dim': 16, 'alpha': 1.0}
+DONE RDD DB_yolov8s all_anchored
+PACK RDD DB_yolo26m 16
+CLASS RDD DB_yolo26m 0 gain 0.28301886792452835 chosen {'key': '0_all_16_1', 'dim': 16, 'alpha': 0.5}
+CLASS RDD DB_yolo26m 1 gain 0.18018018018018023 chosen {'key': '1_all_16_0', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolo26m 2 gain 0.3417721518987342 chosen {'key': '2_all_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS RDD DB_yolo26m 3 gain 0.13461538461538458 chosen {'key': '3_all_16_0', 'dim': 16, 'alpha': 0.25}
+DONE RDD DB_yolo26m all_anchored
+PACK RDD M0 16
+CLASS RDD M0 0 gain 0.0898876404494382 chosen {'key': '0_all_16_0', 'dim': 16, 'alpha': 0.25}
+CLASS RDD M0 1 gain 0.1208791208791209 chosen {'key': '1_all_16_0', 'dim': 16, 'alpha': 0.25}
+CLASS RDD M0 2 gain 0.09333333333333338 chosen {'key': '2_all_16_0', 'dim': 16, 'alpha': 0.25}
+CLASS RDD M0 3 gain 0.10999999999999999 chosen {'key': '3_all_16_0', 'dim': 16, 'alpha': 0.5}
+DONE RDD M0 raw
+PACK RDD M1 16
+CLASS RDD M1 0 gain 0.11111111111111116 chosen {'key': '0_all_16_1', 'dim': 16, 'alpha': 1.0}
+CLASS RDD M1 1 gain 0.16190476190476188 chosen {'key': '1_all_16_0', 'dim': 16, 'alpha': 0.25}
+CLASS RDD M1 2 gain 0.1095890410958904 chosen {'key': '2_all_16_0', 'dim': 16, 'alpha': 0.125}
+CLASS RDD M1 3 gain 0 chosen None
+DONE RDD M1 all_anchored

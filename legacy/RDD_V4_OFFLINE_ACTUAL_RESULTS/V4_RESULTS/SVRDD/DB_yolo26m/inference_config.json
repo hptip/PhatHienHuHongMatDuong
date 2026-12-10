@@ -1,0 +1,17 @@
+{
+  "method": "confuser_meta_0.5",
+  "config": {
+    "clf": "confuser_meta",
+    "alpha": 0.5,
+    "visual": false
+  },
+  "threshold": 0.2927581658953308,
+  "lane": "SVRDD",
+  "model": "DB_yolo26m",
+  "historical": true,
+  "imgsz": 640,
+  "score_floor": 0.001,
+  "max_det": 300,
+  "classifier": "rank.joblib",
+  "model_sha256": "eaa5869b6f4bc4abcc49fe7efceb04c2ef172127a51b6234dbadbd46deb65aa6"
+}

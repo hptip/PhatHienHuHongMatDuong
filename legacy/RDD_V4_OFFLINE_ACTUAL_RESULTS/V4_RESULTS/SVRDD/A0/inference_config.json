@@ -1,0 +1,17 @@
+{
+  "method": "confuser_visual_0.5",
+  "config": {
+    "clf": "confuser_visual",
+    "alpha": 0.5,
+    "visual": true
+  },
+  "threshold": 0.38537253710070335,
+  "lane": "SVRDD",
+  "model": "A0",
+  "historical": true,
+  "imgsz": 640,
+  "score_floor": 0.001,
+  "max_det": 300,
+  "classifier": "rank.joblib",
+  "model_sha256": "cef0eaf81e7ad304a4340bebfc1407adb5711d10454f3621342cb3e81b57783a"
+}

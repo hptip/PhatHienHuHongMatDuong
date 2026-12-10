@@ -1,0 +1,26 @@
+RDD A0 raw gain 0.0 eligible False
+RDD A0 class_calibration gain 0.0 eligible False
+RDD A0 box_0.5 gain 0.0 eligible False
+RDD A0 box_1.0 gain 0.0 eligible False
+RDD A0 error_rank_0.25 gain 1.0 eligible True
+RDD A0 box_rank_0.25 gain 1.0 eligible True
+RDD A0 error_rank_0.5 gain 1.0 eligible True
+RDD A0 box_rank_0.5 gain 1.0 eligible True
+SVRDD A0 raw gain None eligible False
+SVRDD A0 class_calibration gain None eligible False
+SVRDD A0 box_0.5 gain None eligible False
+SVRDD A0 box_1.0 gain None eligible False
+SVRDD A0 confuser_meta_0.25 gain None eligible False
+SVRDD A0 confuser_meta_0.5 gain None eligible False
+SVRDD A0 confuser_visual_0.25 gain None eligible False
+SVRDD A0 confuser_visual_0.5 gain None eligible False
+PASS A0_valid 1 images 6 boxes
+PASS A0_test 1 images 6 boxes
+PASS A0_SVRDD 1 images 6 boxes
+SKIP DB_yolo26s_valid: cache missing or identity mismatch
+SKIP DB_yolo26s_test: cache missing or identity mismatch
+SKIP DB_yolo26s_SVRDD: cache missing or identity mismatch
+PASS A0_WaterFilled 1 images 6 boxes
+SKIP DB_yolo26s_WaterFilled: cache missing or identity mismatch
+EXPORT /tmp/tmpbhu60di_/cache.zip | 4 verified files | 0.0 MiB | 0.0 s
+PASS: synthetic end-to-end export, load, RDD+SVRDD fitting, selection, metrics, taxonomy, grouping, deployment. No actual cache or GPU tested.

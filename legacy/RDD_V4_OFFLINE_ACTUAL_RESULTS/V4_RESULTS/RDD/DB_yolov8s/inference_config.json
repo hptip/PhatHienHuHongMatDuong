@@ -1,0 +1,17 @@
+{
+  "method": "error_rank_0.5",
+  "config": {
+    "clf": "error_rank",
+    "alpha": 0.5,
+    "visual": false
+  },
+  "threshold": 0.20296200447974555,
+  "lane": "RDD",
+  "model": "DB_yolov8s",
+  "historical": true,
+  "imgsz": 640,
+  "score_floor": 0.001,
+  "max_det": 300,
+  "classifier": "rank.joblib",
+  "model_sha256": "94945fc2d4fe22f6c846109030e90411d342fafd86e63c7ac0aa396e364dfc55"
+}

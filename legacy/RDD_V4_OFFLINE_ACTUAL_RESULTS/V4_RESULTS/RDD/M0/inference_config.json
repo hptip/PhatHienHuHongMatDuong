@@ -1,0 +1,12 @@
+{
+  "method": "raw",
+  "config": {},
+  "threshold": 0.30298155546188354,
+  "lane": "RDD",
+  "model": "M0",
+  "historical": true,
+  "imgsz": 640,
+  "score_floor": 0.001,
+  "max_det": 300,
+  "model_sha256": "906e8b8db7aabc6eb27bd168274ee32091aa0c8d21f0f30680b2591e1b6a1db2"
+}
