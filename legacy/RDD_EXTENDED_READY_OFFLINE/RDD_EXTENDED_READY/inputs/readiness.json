@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "train": {
+      "images": 30817,
+      "water_negative": 0,
+      "wet_pothole": 0,
+      "patch_images": 1241
+    },
+    "selection": {
+      "images": 6549,
+      "water_negative": 0,
+      "wet_pothole": 0,
+      "patch_images": 795
+    },
+    "calibration": {
+      "images": 2174,
+      "water_negative": 0,
+      "wet_pothole": 0,
+      "patch_images": 334
+    },
+    "test": {
+      "images": 6748,
+      "water_negative": 0,
+      "wet_pothole": 0,
+      "patch_images": 345
+    }
+  },
+  "failures": [
+    "train water_negative: 0 < 100",
+    "train wet_pothole: 0 < 100",
+    "selection water_negative: 0 < 30",
+    "selection wet_pothole: 0 < 20",
+    "calibration water_negative: 0 < 30",
+    "calibration wet_pothole: 0 < 20",
+    "test water_negative: 0 < 30",
+    "test wet_pothole: 0 < 20"
+  ],
+  "ready": false
+}

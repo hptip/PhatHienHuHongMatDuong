@@ -1,0 +1,5 @@
+{
+ "seed":42,"imgsz":640,"batch":16,"workers":0,"epochs":5,"lr0":0.0001,"optimizer":"AdamW","score_floor":0.001,"iou":0.7,"max_det":300,
+ "rdd_recall":0.55,"crack_recall":0.20,"minimum_patch_reduction":0.10,"minimum_water_reduction":0.10,"minimum_wet_recall_gain":0.02,"max_class_recall_loss":0.02,"max_map50_loss":0.02,"max_map5095_loss":0.01,
+ "hard_replay_fraction":0.25,"hard_min_confidence":0.25,"test_requires_manual_freeze":true
+}

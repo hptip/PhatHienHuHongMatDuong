@@ -1,0 +1,9 @@
+PASS exact Hamming radius search
+PASS real manifest boxes, split IDs, SHA/pHash, A0 hash, hard-negative train-only
+PASS real missing water data blocks GPU training
+PASS YOLO mapping/repeated aliases
+PASS TP/FP, duplicates, score ties, confuser attribution, wet recall
+PASS unreachable recall
+PASS equal training slots and hard replay; wet positives preserved
+PASS ECA identity, 3 parameters, gradient, mock P3 routing
+SELFTEST PASS (real image access, Ultralytics trainer, GPU, GUI display NOT TESTED)

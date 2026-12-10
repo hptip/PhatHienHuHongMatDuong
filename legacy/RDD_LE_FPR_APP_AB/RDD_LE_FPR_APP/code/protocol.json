@@ -1,0 +1,8 @@
+{
+  "version":"4.2-validation-only", "mode":"DEVELOPMENT_ONLY", "allowed_domain":"valid", "models":["A0","DB_yolo26s","DB_yolo26m","DB_yolov8s","M0","M1"],
+  "primary_recall":0.55,"secondary_recall":0.5,"diagnostic_recall":0.6,"d00_recall":0.45,
+  "selection_min_gain":0.20,"calibration_min_gain":0.20,"max_class_recall_loss":0.02,"max_map50_loss":0.02,"max_map5095_loss":0.01,"seed":42,
+  "feature_policy":"same prediction-only 16D metadata for every detector; no GT features at inference", "split_policy":"historical V4 validation pHash group split 60/20/20; fit only for model fitting and score anchoring; selection chooses once; calibration measures locked candidate once; no test access or automatic promotion",
+  "candidates":{"sources":["shared","specific","hybrid","quality","pairrank","hybrid_quality"],"strengths":[0.25,0.5,1.0],"d00_strengths":[0.5,1.0],"anchor":"fit-only per-class raw operating recall; offsets clipped to +/-2 logit"},
+  "selection_rule":"choose maximum primary FP reduction among candidates with nonnegative secondary reduction, per-class recall guard, mAP50 guard and mAP5095 guard; fallback raw. Calibration is a gate, not a second selection. A0 must also beat all selected comparable baselines on both selection and calibration. No evaluation executable shipped."
+}

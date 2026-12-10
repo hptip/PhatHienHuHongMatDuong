@@ -1,0 +1,16 @@
+127.0.0.1 - - [10/Dec/2026 12:13:01] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:13:01] "GET /api/info HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:13:01] "POST /api/sample HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:13:01] "POST /api/image HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/mnt/data/RDD_LE_FPR_APP/app.py", line 153, in do_POST
+    if self.path=='/api/sample':return self.send(200,sample(d))
+                                                     ~~~~~~^^^
+  File "/mnt/data/RDD_LE_FPR_APP/app.py", line 120, in sample
+    if hashlib.sha256(raw).hexdigest()!=r['id'] or frame.shape[:2]!=(r['h'],r['w']): raise ValueError('Ảnh không trùng SHA-256/kích thước với ảnh cache')
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Ảnh không trùng SHA-256/kích thước với ảnh cache
+127.0.0.1 - - [10/Dec/2026 12:13:01] "POST /api/sample HTTP/1.1" 400 -
+PASS: verified weights, actual 1186 calibration records, label validation, one-to-one IoU, empty and unlabelled inputs
+PASS: HTTP routes, real sample, one mock detector call for both branches, image + label parsing, wrong cache image rejected
+LIVE YOLO, actual webcam/video, Windows install: NOT RUN

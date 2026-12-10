@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "RDD2022": {
+      "train": 26870,
+      "selection": 4571,
+      "calibration": 1186,
+      "test": 5758
+    },
+    "SVRDD": {
+      "train": 3947,
+      "selection": 1978,
+      "calibration": 988,
+      "test": 990
+    },
+    "WaterFilled": {
+      "train": 343,
+      "selection": 87,
+      "calibration": 100,
+      "test": 95
+    }
+  },
+  "quarantined": 0,
+  "water_groups": 29,
+  "hard_patch_images": 416,
+  "hard_patch_boxes": 579,
+  "cache_decoded": "A0 SVRDD train only",
+  "cache_sha256_verified": true,
+  "v2_sha256": "3312b6976b70c9f89290786f70655e89f119c16f379b740b81a6770da5595acd",
+  "status": "MANIFEST_READY_IMAGES_NOT_AVAILABLE",
+  "water_review_required": true
+}
