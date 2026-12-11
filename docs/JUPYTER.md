@@ -1,4 +1,6 @@
 # Sổ tay thao tác Jupyter Server
+
+**Cập nhật 11/12/2026:** đọc [HNM_PLAN.md](HNM_PLAN.md) trước. Chiến lược chính là dataset 3 lớp + HNM_M1/M2. Các phần 4–5 bên dưới là hướng dẫn helper MCAT cũ, CHỈ tham khảo; chưa có HNM sampler hoặc pipeline mới. Không chạy training MCAT như thể là HNM. Các phần kiểm kê, tải tiếp, inspect ZIP và môi trường vẫn hữu ích. Root mới dự kiến: ~/vault/RoadDamageDetection/HNM/; chưa tạo trên server.
 ## Đường dẫn đã thấy trong hồ sơ và log
 Root: ~/vault/RoadDamageDetection (trước đây /home/jovyan/vault/RoadDamageDetection). Shell tf-docker. Vault NFS lưu giữa các phiên theo thiết kế dịch vụ, không bảo đảm nếu dịch vụ xóa dữ liệu/quota. Đường dẫn dưới là hồ sơ cũ đã xác minh từ V2, không phải kiểm tra trực tiếp trạng thái hiện tại.
 
@@ -22,7 +24,8 @@ Root: ~/vault/RoadDamageDetection (trước đây /home/jovyan/vault/RoadDamageD
         assets/WaterFilled/extracted/{IMG,XML}/
       V3_FPR_results/cache/
       V31_FPR_results/cache/
-    mcat/                                   # ĐỀ XUẤT mới, chưa tồn tại
+    mcat/                                   # kế hoạch cũ, không dùng mặc định
+    HNM/                                    # root kế hoạch mới, chưa xác nhận tồn tại
   RDD26S_V2_FINAL_RESULTS.zip
   RDD_V4_CACHE.zip
 ```
@@ -72,7 +75,7 @@ python scripts/audit_rdd_xml.py "$HOME/vault/RoadDamageDetection"
 ```
 Chỉ đọc XML, ghi thống kê theo lớp/đường dẫn. Phân biệt WaterFilled/SVRDD với RDD thật; ưu tiên truyền đúng thư mục RDD raw nếu biết. Nếu không tìm XML RDD, dùng bản DetectionBench 4 lớp hoặc tải XML nguồn RDD chính thức nếu có thể chỉ tải nhãn, không gán nhãn lại. Đối chiếu bằng tên ảnh + SHA/size, không ghép theo basename nếu trùng. Giữ split locked từ V2. Mapping D00+D10→Crack, D20→Alligator crack, D40→Pothole; không gán D01/D11 là khe nối bình thường hay Block crack là nền. Xem NEXT.
 
-## 4. Chuẩn bị dataset mới (helper đã thử mô phỏng, chưa chạy dataset thật)
+## 4. Helper chuẩn bị MCAT cũ (tham khảo; chưa chạy dataset thật)
 Sau kiểm kê ZIP, điền cấu hình theo layout và class ID thật. Không dùng nguyên template khi chưa xác minh. Output đề xuất:
 ```text
 ~/vault/RoadDamageDetection/mcat/
@@ -82,7 +85,7 @@ Sau kiểm kê ZIP, điền cấu hình theo layout và class ID thật. Không 
   runs/
   exports/
 ```
-Giữ đường dẫn ảnh có tên duy nhất theo source, dùng symlink/hardlink nếu filesystem hỗ trợ, chỉ tạo nhãn mới, không sửa ảnh/label gốc. Không gộp test vào train. Dùng SHA256 + pHash, kiểm tra nhóm tuyến/quay, nguồn dữ liệu, tính tương thích nhãn. Lưu nhãn phụ để chấm confuser FP. Quyết định 3/9/10 lớp sau audit. Không tự biến ảnh thiếu nhãn thành âm sạch. Thiếu nhãn hỗ trợ RDD là hạn chế của train 10 lớp trực tiếp.
+Giữ đường dẫn ảnh có tên duy nhất theo source, dùng symlink/hardlink nếu filesystem hỗ trợ, chỉ tạo nhãn mới, không sửa ảnh/label gốc. Không gộp test vào train. Dùng SHA256 + pHash, kiểm tra nhóm tuyến/quay, nguồn dữ liệu, tính tương thích nhãn. Lưu nhãn phụ để chấm confuser FP. Kế hoạch HNM đã chốt 3 lớp; nếu dùng lại helper, cần adapter/metadata và kiểm thử theo HNM_PLAN. Không tự biến ảnh thiếu nhãn thành âm sạch. Thiếu nhãn hỗ trợ RDD là hạn chế của train 10 lớp trực tiếp.
 
 Helper mới (Pillow + numpy, không cần GPU):
 ```bash
@@ -97,7 +100,7 @@ python scripts/prepare_multisource.py --v2 "$HOME/vault/RDD26S_V2_FINAL_RESULTS.
 Chỉ dùng `--accept-partial-labels` nếu đã hiểu nhãn RDD locked thiếu lớp phụ; nếu chọn 3 lớp thì không cần cờ này và ánh xạ các lớp phụ thành null (giữ nguyên metadata gốc). Helper đọc manifest khóa V2 và nhãn YOLO PaveTrack, tạo nhãn mới; tự kiểm SHA, pHash bán kính 4 và ưu tiên test > val > train khi phát hiện nhóm ảnh trùng; giữ split của ảnh được chọn. Kiểm tra summary.json, dropped.jsonl và phân bố lớp trước train. Không sửa ảnh gốc. **Helper chưa đọc bổ sung XML RDD raw**: nếu tìm được XML gốc, cần bổ sung adapter và xác minh mapping trước khi sử dụng. Không coi pHash là bảo đảm nhóm quay độc lập. Không train nếu mapping sai, thiếu lớp mục tiêu hay dữ liệu thiếu nhãn nghiêm trọng.
 Xem docs/PREPARE_SELFTEST.md. Chạy CPU/I/O miễn phí nếu có dữ liệu, vì đọc/hash toàn bộ ảnh có thể tốn thời gian thuê.
 
-## 5. Train chính sau khi có YAML và đã audit
+## 5. Training MCAT cũ (tham khảo; KHÔNG phải HNM_M1/M2)
 ```bash
 cd ~/vault/PhatHienHuHongMatDuong
 source ~/vault/RoadDamageDetection/research2026/auto_yolo26s_v1/venv/bin/activate
@@ -120,7 +123,7 @@ ls -lh "$ROOT/mcat/runs/mcat_main/weights/"
 tail -5 "$ROOT/mcat/runs/mcat_main/results.csv"
 ```
 Nếu last đã hoàn tất, không resume bừa; tạo fine-tune run mới nếu cần. Script mới là wrapper chưa chạy GPU thực. Kiểm thử trên bản Ultralytics hiện có. Không tự cài version không rõ.
-Sau train: lưu best.pt, last.pt, args.yaml, results.csv, data.yaml, mapping, manifest/hash và version. Khóa model/threshold trên Val trước test. Chạy benchmark cùng split/3 lớp, không dùng mAP 4/10 lớp trực tiếp. TTA thử Val, nếu không tốt bỏ.
+Sau train: lưu best.pt, last.pt, args.yaml, results.csv, data.yaml, mapping, manifest/hash và version. Khóa model/threshold trên Val trước test. Chạy benchmark cùng split/3 lớp, không dùng mAP 4/10 lớp trực tiếp. TTA không thuộc phương pháp HNM đã chốt.
 
 ## 6. Khi cần đóng server
 Dừng download bằng Ctrl+C; đợi train ghi checkpoint an toàn cuối epoch nếu ngân sách cho phép. Kiểm ls và sha256sum model quan trọng, tải/backup kết quả. Dừng thuê qua giao diện nhà cung cấp, không chỉ đóng tab. Không tự xóa thư mục vault. Không chạy nohup với ý định giữ GPU khi hết token; dịch vụ có thể dừng tiến trình.

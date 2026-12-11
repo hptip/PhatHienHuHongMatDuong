@@ -1,7 +1,9 @@
-# Bàn giao đồ án RDD — 10/12/2026
+# Bàn giao đồ án RDD — cập nhật 11/12/2026
+
+**Chiến lược hiện hành:** [HNM_PLAN.md](HNM_PLAN.md) là tài liệu ưu tiên. Nội dung lịch sử bên dưới vẫn được giữ; kế hoạch MCAT/TTA cũ đã thay thế bằng 3 lớp + HNM.
 
 ## Đọc trước khi tiếp tục
-Đồ án sinh viên, không bắt buộc đóng góp kiến trúc mới hay nghiên cứu bài báo. Mục tiêu: tăng độ chính xác, giảm nhầm vết vá/vết nứt và vũng nước/ổ gà; app tiếng Việt ảnh, video, webcam, so sánh A/B. Báo cáo 10 phút tập trung dataset, training, kết quả. Không chạy lại hàng loạt thí nghiệm cũ; ưu tiên một model chính mới, ablation nếu đủ thời gian. Không đảm bảo cải tiến trước khi đo.
+Đồ án sinh viên, không bắt buộc đóng góp kiến trúc mới hay nghiên cứu bài báo. Mục tiêu: tăng độ chính xác, giảm nhầm vết vá/vết nứt và vũng nước/ổ gà; app tiếng Việt ảnh, video, webcam, so sánh A/B. Báo cáo 10 phút tập trung dataset, training, kết quả. Không chạy lại hàng loạt thí nghiệm cũ; ưu tiên hai run HNM_M1/M2 cùng điều kiện để tách hiệu quả HNM. Không đảm bảo cải tiến trước khi đo.
 
 ## Tình trạng tại thời điểm bàn giao
 - Server thuê tính 12 token/giờ kể cả idle/download/CPU. Trước phiên tải PaveTrack còn 2,7 token, đã chạy khoảng 9 phút 38 giây rồi Ctrl+C. Số dư hiện tại chưa xác nhận. Không mở server khi chưa có ngân sách và kế hoạch.
@@ -16,7 +18,7 @@
 3. V3/V3.1: hậu xử lý FPR, deep verifier, cache; V4–V4.6 chọn hai module LightGBM. LE-FPR là tên trình bày CA-FPR V4.6; không học pixel hoặc confuser labels trực tiếp. Bốn hồi quy box + classifier mẫu khó + quality regression; 60 đặc trưng dự đoán; strength 0,5, offsets lớp. Chỉ A0 được áp dụng phương pháp cuối. Không dùng LambdaRank đã lưu như module đã chọn.
 4. App A/B: một lượt YOLO A0, nhánh B hậu xử lý cùng dự đoán. Cache 1.186 Calibration tính lại được 967 TP mỗi bên, 397→319 FP (-19,65%). Backend/mock và cú pháp đã qua; live YOLO, Windows, webcam/video, FPS chưa nghiệm thu. Không có ảnh trong cache. App cũ không dùng được trực tiếp cho model 3/9/10 lớp mới.
 5. RDD_EXTENDED_READY_OFFLINE: gói thử 4 lớp, SVRDD/WaterFilled, ECA P3 nhẹ +3 tham số, HNM; CPU test ECA và mock pass, tích hợp YOLO thật chưa test. **Không chạy pipeline cũ mặc định** vì yêu cầu kiểm duyệt nước và cấu hình không phù hợp kế hoạch PaveTrack mới.
-6. Kế hoạch mới: hợp nhất dữ liệu và nhãn hỗ trợ, fine-tune YOLO26s một lần nếu khả thi; TTA+WBF là phương pháp suy luận bổ sung ứng viên. Không bắt buộc ECA/LightGBM, không có kết quả training mới.
+6. Kế hoạch mới đã chốt 11/12: RDD2022 + PaveTrack China, 3 lớp, khai thác FP nền trên Train, lấy mẫu HNM có trọng số. Hai run đối chứng M1/M2 cùng init và steps. Không TTA/WBF, không lớp phụ, không sửa loss. Chưa có kết quả training mới.
 
 ## Kết quả đã xác nhận, không phải kết quả PaveTrack
 RDD Test lịch sử, 5.758 ảnh/8.813 GT, 4 lớp, Recall 55% (4.848 TP):
@@ -41,7 +43,7 @@ SVRDD R20: 1612→1581 FP (-1,92%), mAP50 23,65→23,04%; WaterFilled max greedy
 Tải và giữ các ZIP đầy đủ (nếu chưa có) từ cuộc trò chuyện gốc hoặc bản sao bàn giao. Repo public không chứa ảnh, cache, trọng số hoặc manifest ảnh đầy đủ; không suy diễn rằng có thể tải chúng từ GitHub.
 
 ## Thứ tự công việc khi tiếp tục
-Đọc docs/JUPYTER.md và docs/NEXT.md. Tải tiếp ZIP; xác minh cấu trúc thực tế, số lớp/tần suất, split và license. Tìm XML RDD gốc, đối chiếu danh sách ảnh hiện có. Chốt mapping dựa trên nhãn thật, tạo dataset mới tách khỏi dữ liệu cũ, kiểm tra hash/nhóm quay và lớp thiếu. Train một model YOLO26s, lưu best/last và config. Chọn TTA/WBF trên validation nếu có lợi. Khóa trước test, đánh giá cả 3 lớp chung và confuser FP, cập nhật app và báo cáo. Nếu chỉ đủ thời gian cho một model, không tuyên bố tác dụng riêng của từng thành phần.
+Đọc docs/HNM_PLAN.md trước, rồi docs/JUPYTER.md và docs/NEXT.md. Tải tiếp ZIP và audit, chuẩn hóa 3 lớp, kiểm provenance/split, triển khai HNM và sampler offline, smoke test, mine Train, train HNM_M1/M2 cùng điều kiện, nghiệm thu Val và lock trước Test. Xuất benchmark theo nguồn, confuser FP, app và báo cáo. Không chạy MCAT/TTA cũ làm kế hoạch chính. Nếu chỉ train một model không quy cải thiện riêng cho HNM.
 
 ## Prompt cho AI khác
-Đọc README, HANDOVER, JUPYTER, NEXT, các file archive. Không bắt người dùng chạy lại toàn bộ thí nghiệm. Không hỏi lại thông tin đã có. Nếu cần xác minh server chỉ chạy kiểm kê ngắn, không bật GPU để download. Bám sát mục tiêu và ngân sách, không dùng test để tune, không bịa kết quả. Khi người dùng gửi log, tiếp tục từ bước đang dở. 
+Đọc README, HNM_PLAN, HANDOVER, JUPYTER, NEXT, các file archive. Không bắt người dùng chạy lại toàn bộ thí nghiệm. Không hỏi lại thông tin đã có. Nếu cần xác minh server chỉ chạy kiểm kê ngắn, không bật GPU để download. Bám sát mục tiêu và ngân sách, không dùng test để tune, không bịa kết quả. Khi người dùng gửi log, tiếp tục từ bước đang dở. 
